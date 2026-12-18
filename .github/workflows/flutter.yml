@@ -1,0 +1,34 @@
+name: Flutter validation and screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['lib/**', 'test/**', 'pubspec.yaml', '.github/workflows/flutter.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Flutter
+        run: |
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Run tests and render sample screens
+        run: |
+          flutter --disable-analytics
+          flutter pub get
+          export DEMO_FONT="$(fc-match -f '%{file}' 'Liberation Sans')"
+          export DEMO_BOLD="$(fc-match -f '%{file}' 'Liberation Sans:style=Bold')"
+          flutter test --reporter expanded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signup-screens
+          path: build/screenshots/*.png
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,13 @@
+.dart_tool/
+.packages
+build/
+.idea/
+*.iml
+.flutter-plugins*
+android/local.properties
+android/.gradle/
+android/gradlew*
+android/gradle/wrapper/gradle-wrapper.jar
+*.jks
+key.properties
+coverage/
