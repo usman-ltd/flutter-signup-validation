@@ -162,7 +162,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       style: FilledButton.styleFrom(
                         backgroundColor: blue, foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(50),
-                        textStyle: const TextStyle(fontSize: 17,
+                        textStyle: const TextStyle(fontFamily: 'Roboto', fontSize: 17,
                           fontWeight: FontWeight.bold),
                       ),
                       child: const Text('Agree & Join'),

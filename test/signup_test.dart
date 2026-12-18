@@ -86,7 +86,7 @@ void main() {
   testWidgets('reject invalid data and duplicate, accept new email, then reset',
       (tester) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(412, 860);
+    tester.view.physicalSize = const Size(412, 784);
     addTearDown(tester.view.reset);
     final key = GlobalKey();
     await tester.pumpWidget(RepaintBoundary(key: key, child: const SignUpApp()));
